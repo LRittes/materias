@@ -1,0 +1,103 @@
+O assunto central abordado no PDF é Sistemas de Arquivos Distribuídos (SADs), seus requisitos, arquiteturas subjacentes, e a evolução para o Armazenamento na Nuvem.
+
+Um Sistema de Arquivos Distribuídos permite que programas armazenem e acessem arquivos remotos exatamente como se fossem arquivos locais. O objetivo é que os clientes possam acessar os arquivos de qualquer ponto da rede, mantendo um desempenho e segurança compatíveis com os sistemas de arquivos locais.
+
+I. Requisitos e Desafios dos Sistemas de Arquivos Distribuídos
+
+Projetos de armazenamento de arquivos remotos em larga escala, tanto para leitura quanto para escrita, envolvem diversos desafios, incluindo Balanceamento de Carga, Confiabilidade, Disponibilidade e Segurança.
+
+Para garantir que os SADs funcionem de forma eficaz em um ambiente distribuído, são necessários vários requisitos fundamentais:
+
+1.  Transparência: Inclui transparência de acesso, de localização, de desempenho e de mudança de escala. A transparência de acesso, por exemplo, permite que o cliente interaja com arquivos remotos como se estivessem localizados em seu próprio disco.
+2.  Atualização Concorrente de Arquivos: As modificações feitas em um arquivo por um cliente não devem interferir na operação de outros clientes que o acessem ou o alterem simultaneamente.
+3.  Replicação de Arquivos: Um serviço de arquivos pode suportar replicação, onde um arquivo possui várias cópias de seu conteúdo em diferentes locais. As vantagens disso são escalabilidade, tolerância a falhas e balanceamento de carga.
+4.  Heterogeneidade: As interfaces de serviço devem ser definidas para que o software cliente e servidor possam ser implementados em diferentes sistemas operacionais e hardware, sendo este um aspecto crucial de sistemas abertos.
+5.  Tolerância a Falhas: É essencial que o serviço de arquivo distribuído continue operacional mesmo diante de falhas de clientes e servidores.
+6.  Consistência: Enquanto sistemas de arquivos convencionais oferecem semântica de atualização de cópia única (one-copy), a replicação ou o armazenamento em cache em diferentes locais gera um atraso inevitável na propagação das modificações, levantando desafios de consistência.
+7.  Segurança: É necessário fornecer mecanismos de controle de acesso (geralmente baseados em listas de controle de acesso) e, nos sistemas distribuídos, é vital autenticar as requisições dos clientes.
+
+II. Arquitetura do Serviço de Arquivos
+
+Uma arquitetura comum para serviços de arquivos distribuidos é estruturada em três componentes principais:
+
+1.  Serviço de Arquivos Plano (Flat File Service): Este componente foca na implementação de operações sobre o conteúdo dos arquivos. Ele usa Identificadores Exclusivos de Arquivo (UFID) para referenciar arquivos em todas as requisições.
+    *   *Exemplos de Operações:
+        *   `Create() -> FileId`: Cria um novo arquivo de tamanho 0 e entrega um UFID.
+        *   `Write(FileId, i, Data)`: Escreve uma sequência de dados em um arquivo, começando no item `i`, estendendo o arquivo se necessário.
+
+2.  Serviço de Diretório: Fornece um mapeamento entre os nomes textuais dos arquivos e seus UFIDs. Os clientes usam o nome textual para obter o UFID do arquivo.
+    *   *Exemplos de Operações:
+        *   `Lookup(Dir, Name) -> FileId`: Localiza o nome textual em um diretório e retorna o UFID relevante.
+        *   `AddName(Dir, Name, FileId)`: Adiciona uma nova entrada (`Name`, `FileId`) a um diretório.
+
+3.  Módulo Cliente: É executado em cada máquina cliente. Ele integra e estende as operações do serviço plano e do serviço de diretório, fornecendo uma interface de programação de aplicativo unificada para os programas de usuário.
+
+III. Estudo de Caso 1: Network File System (NFS)
+
+NFS é um exemplo de SAD que fornece acesso transparente a arquivos remotos para programas e clientes executados em UNIX e outros sistemas operacionais.
+
+Arquitetura NFS
+
+*   Relação Cliente-Servidor: É simétrica; qualquer computador na rede pode atuar tanto como cliente quanto como servidor.
+*   Protocolo: Todas as implementações do NFS suportam o protocolo NFS, que define chamadas de procedimentos remotos (RPC) para operações em um meio de armazenamento remoto. O protocolo é independente do sistema operacional.
+*   VFS (Virtual File System): Um módulo VFS, localizado no núcleo do SO, é crucial para distinguir arquivos locais de arquivos remotos. Ele traduz os identificadores de arquivo usados pelo NFS em identificadores internos usados pelos sistemas de arquivos hospedeiros.
+
+Exemplo de Montagem (Acesso Remoto)
+
+Acesso a arquivos remotos é realizado via montagem.
+
+*   Cenário: Considere um Cliente acessando dois Servidores: Servidor 1 e Servidor 2.
+*   Montagem Remota: O cliente pode montar a subárvore `/export/people` do Servidor 1 no diretório local `/usr/students`.
+*   Acesso: Se um usuário no cliente tentar acessar o arquivo `jon` em `/usr/students/jon`, o VFS encaminhará a requisição através do protocolo NFS para o Servidor 1, que o acessa como o arquivo `/export/people/jon`.
+*   Outro exemplo de montagem: a subárvore `/nfs/users` do **Servidor 2** pode ser montada no diretório `/usr/staff` do cliente.
+
+Exemplo de Operações do Protocolo NFS (Versão 3 Simplificada)
+
+O protocolo define funções que são executadas no servidor:
+
+| Operação | Descrição |
+| :--- | :--- |
+| `lookup(dirfh, name)` | Retorna o *file handle* (identificador de arquivo) e os atributos para o nome de arquivo em um diretório. |
+| `read(fh, offset, count)` | Retorna até `count` bytes de dados de um arquivo, começando no `offset`. |
+| `write(fh, offset, count, data)` | Escreve `count` bytes de dados em um arquivo, começando no `offset`. |
+| `rename(dirfh, name, todirfh, toname)` | Muda o nome do arquivo `name` no diretório `dirfh` para `toname` no diretório `todirfh`. |
+
+IV. Sistemas de Armazenamento na Nuvem
+
+Sistemas de armazenamento modernos se enquadram nos modelos de serviço de computação em nuvem (SaaS, PaaS, IaaS).
+
+| Modelo de Serviço | Recursos Gerenciados | Exemplos de Serviços | Abstração do Armazenamento |
+| :--- | :--- | :--- | :--- |
+| SaaS (Software como Serviço) | Aplicações de Negócio, Serviços Web, Multimídia. | Google Apps, YouTube, Salesforce.com. | Acesso a Arquivos (Ex: Google Drive, Dropbox, OneDrive). |
+| PaaS (Plataforma como Serviço) | Frameworks de Software, Armazenamento (Banco de dados/Arquivos). | Microsoft Azure, Amazon SimpleDB/S3. | Acesso a Objetos. |
+| IaaS (Infraestrutura como Serviço) | Máquinas Virtuais (VM), Armazenamento (bloco), CPU, Memória. | Amazon EC2, GoGrid. | Acesso a Blocos (Nuvem ou Rede Local: DAS, NAS, SAN). |
+
+Estudo de Caso 2: Dropbox (Provedor SaaS de Sincronização de Arquivos)
+
+O Dropbox é um exemplo de provedor SaaS focado em sincronização de arquivos.
+
+Arquitetura e Componentes:
+
+A arquitetura do Dropbox opera com base em vários módulos, interagindo com o disco local e o repositório em nuvem:
+
+*   Observador (1): Monitora a estrutura de diretório local para operações de leitura ou escrita.
+*   Motor de Sincronia (2): Controla a sincronização.
+*   Repositório de Metadados: Armazena dados de metadados.
+*   Motor de Hash (3): Utilizado para verificar a integridade e identificar blocos de dados.
+*   Módulo de Transporte (6): Lida com a comunicação e transferência de informações entre o cliente e o provedor na nuvem.
+
+Características do Dropbox (Exemplos Práticos):
+
+O Dropbox se destaca por diversas características de otimização de transferência e eficiência:
+
+*   Sincronização na LAN (Lansync): Permite a sincronização local.
+*   Sincronização Incremental: Apenas as mudanças são sincronizadas, e não o arquivo inteiro.
+*   Deduplicação do Lado do Cliente: Impede que o mesmo bloco de dados seja enviado múltiplas vezes se já existir na nuvem.
+*   Criptografia: Suporta criptografia de dados.
+*   Sistema de Arquivos Distribuído: Utiliza o S3FS.
+
+Exemplo de Operação (Transferência Local para Nuvem):
+
+Quando um usuário altera um arquivo local dentro da pasta do Dropbox, o Observador (1) detecta a mudança. O Motor de Hash (3) calcula o hash do arquivo ou bloco alterado. O Motor de Sincronia (2) e o Motor de Lista (5) gerenciam a fila de alterações. O Módulo de Transporte (6), então, envia os dados ou apenas os blocos alterados (graças à sincronização incremental e deduplicação) para o provedor SaaS na nuvem.
+
+Analogicamente, um Sistema de Arquivos Distribuídos funciona como uma biblioteca universitária com múltiplas filiais (clientes e servidores). O Serviço de Diretório é o catálogo centralizado que informa em qual filial (UFID) cada livro (arquivo) está localizado e sob qual nome (nome textual). O Serviço de Arquivos Plano é o bibliotecário responsável por pegar o livro, ler partes dele ou escrever anotações nele (operações de `Read`/`Write`). O objetivo do sistema é garantir que, não importa em qual filial você esteja, você possa acessar qualquer livro da rede da mesma forma que acessaria um livro na sua mesa local, mantendo a consistência e a segurança em todo o processo.

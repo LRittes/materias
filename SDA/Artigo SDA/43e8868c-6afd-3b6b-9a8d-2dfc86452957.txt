@@ -1,0 +1,14 @@
+@article{43e8868c-6afd-3b6b-9a8d-2dfc86452957,
+ ISSN = {00251909, 15265501},
+ URL = {http://www.jstor.org/stable/2631441},
+ abstract = {Principles for a new family of outranking methods are given. The main aim of the proposed PROMETHEE approach is to be as easily understood as possible by the decision-maker. It is based on extensions of the notion of criterion. Six possible extensions are considered. These extensions can easily be identified by the decision-maker because the parameters to be defined (at most 2) have an economic significance. A valued outranking graph is constructed by using a preference index. Two possibilities are considered to solve the ranking problem by using this valued graph. PROMETHEE I provides a partial preorder and PROMETHEE II a total preorder on the set of the possible actions.},
+ author = {J. P. Brans and Ph. Vincke},
+ journal = {Management Science},
+ number = {6},
+ pages = {647--656},
+ publisher = {INFORMS},
+ title = {A Preference Ranking Organisation Method: (The PROMETHEE Method for Multiple Criteria Decision-Making)},
+ urldate = {2025-11-07},
+ volume = {31},
+ year = {1985}
+}

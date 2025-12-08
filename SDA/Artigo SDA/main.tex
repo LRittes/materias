@@ -1,0 +1,136 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+%\usepackage{algorithmic}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{balance}
+\usepackage{booktabs} % For formal tables
+\usepackage{float}
+\usepackage{graphicx,url}
+\usepackage{soulutf8,color}
+\usepackage{lipsum}
+\usepackage{stfloats}
+\usepackage{verbatim}
+\usepackage[utf8]{inputenc}  
+% UTF-8 encoding is recommended by ShareLaTex
+\usepackage[inline]{enumitem}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{hyperref}
+\newcommand*\numcircledtikz[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,fill=green,draw,inner sep=1.2pt] (char) {#1};}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\renewcommand{\abstractname}{Resumo}
+\renewcommand{\refname}{REFERÊNCIAS}
+
+\begin{document}
+
+
+\title{Título do Trabalho Aqui}
+
+
+\author{\IEEEauthorblockN{%1\textsuperscript{st}
+Seu Nome Completo}
+\IEEEauthorblockA{\textit{Programa de Pós-Graduação em Computação Aplicada} \\
+\textit{Universidade do Estado de Santa Catarina}\\
+Joinville, Brasil \\
+seu.email@domínio.organização}
+\and
+\IEEEauthorblockN{%2\textsuperscript{nd}
+Adriano Fiorese}
+\IEEEauthorblockA{\textit{Department of Computer Science } \\
+\textit{Santa Catarina State University}\\
+Joinville, Brazil \\
+adriano.fiorese@udesc.br}
+}
+
+
+\begin{comment}
+
+
+\author{\IEEEauthorblockN{<seu nome completo> and Adriano Fiorese\IEEEauthorrefmark{1}\href{https://orcid.org/0000-0003-1140-0002}{$^{\includegraphics[scale=0.2]{./ORCID-iD_icon-64x64.png}}$}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}\textit{Graduate Program in Applied Computing}\\
+\textit{Department of Computer Science} \\
+\textit{Santa Catarina State University}\\
+\textit{Joinville, Santa Catarina, Brazil, 89219-710} \\
+Email: \{<seu email>\}, adriano.fiorese@udesc.br}}
+\end{comment}
+
+\maketitle
+
+\begin{abstract}
+Aqui deve constar o resumo do seu trabalho. Para a disciplina, pode estar em português. Por exemplo:
+
+\textit{Cloud computing and video streaming services have been in constant expansion in recent years. Along with it, the demand for computing resources has also increased significantly. In this context, monitoring the use of these resources is crucial to maintain a satisfactory level of Quality of Service and, consequently, Quality of Experience, especially in video transmission services. This work discusses a new method of monitoring resources and quality of service metrics on content servers involving CPU utilization and server throughput, which is obtained in a distributed way. For that, a distributed collector system that is based on a modified version of the ring election algorithm is developed to retrieve the Quality of Service metrics in each server. Evaluation experiment results show that there are no performance gains on the system such as the content loading faster for the user, there are however, improvements in terms of the whole system scalability. The greater the number of servers for monitoring, the better the approach is compared to the traditional method of monitoring resources through request and response.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Palavras chave do seu trabalho. Por exemplo: Load balancing, SDN, Monitoring
+\end{IEEEkeywords}
+
+%===================================================================
+
+\section{Introdução}
+\label{sec:Intro}
+
+Na Introdução de um artigo busca-se situar o leitor a respeito do que será feito, por que será feita e superficialmente como será feito para resolver um problema. Para tanto, cada parágrafo na Introdução deve tratar de um ponto específico da solução proposta no trabalho. Assim, de maneira geral (não é a única forma, vejam nos artigos que lerem como são organizadas as Introduções, bem como observem o exemplo de artigo disponibilizado no moodle) podemos ter nessa seção um parágrafo de:
+	\begin{itemize}
+		\item Apresentação do problema e da área na qual ele se encaixa; 
+		\item Motivação para se tratar desse problema, ou seja, por que  é importante que se resolva tal coisa;
+		\item Justificativa, ou seja, o que de bom se conseguirá com a solução do problema (ex: A alocação de recursos físicos de forma adequada otimiza a utilização dos mesmos, possibilitando a oferta de redes virtuais na quantidade e medida que consigam atender as demandas dos clientes.);
+		\item Descrição do problema em si.  Otimizar tal alocação de recursos físicos é um desafio que envolve atribuir aos recursos físicos a responsabilidade de execução de recursos virtualizados
+de acordo com sua capacidade e necessidade dos usuários de maneira a não desperdiçá-los nem sobrecarregá-los.);
+		\item Estado da arte de resolução do problema. Há soluções atuais para o problema? Ou melhor, como o problema é atualmente solucionado e como sua proposta (próximo parágrafo) pode contribuir para solucioná-lo de uma maneira mais adequada, melhor direcionada, usando menos recursos, etc... Ou seja, qual é a contribuição do teu trabalho? Na seção de Trabalhos Relacionados, ao final há de haver uma tabela onde seja possível tabular as características dos trabalhos na literatura bem como a característica que o seu trabalho apresenta (a mais ou diferente) de forma a justificar essa contribuição.
+		\item Proposta. Ou seja, o que será feito dando uma ideia de como será desenvolvido de forma clara e sintética (Ex: Este trabalho propõe a utilização de aprendizado de máquina por reforço para otimização da alocação de recursos físicos na virtualização de rede. E a partir daí é possível continuar falando o como fazer de maneira a dar uma ideia do que será desenvolvido).
+		\item Finalmente, como o artigo é organizado, isto é, por exemplo: A Seção 2 apresenta o referencial teórico necessário para o entendimento do artigo. A Seção 3 etc...
+	\end{itemize}
+
+\section{Referencial Téorico}
+\label{sec:RefTeo}
+
+O propósito dessa seção é dar ao leitor condições de entendimento dos conceitos, ferramentas, \textit{frameworks}, ideias, etc… utilizados no desenvolvimento da proposta. Assim, por exemplo, um artigo que vá resolver um problema utilizando algum método multicritério para auxilio a tomada de decisão, ou meta-heurística, bem como \textit{blockchain}, deverá apresentar esses conceitos (o que é, para que serve, como é desenvolvido, quais os parâmetros necessários, etc…) de forma que na proposta não precises explicar cada um dos elementos utilizados. Não esquecer de usar referências bibliográficas caso o conceito mereça uma definição, ou descrição com suporte de literatura da área.
+
+\section{Trabalhos Relacionados}
+\label{sec:TrabRel}
+
+Nesta seção são apresentados, discutidos e eventualmente analisados (em relação ao trabalho que se está desenvolvendo) os trabalhos que também buscam resolver o mesmo problema (ou problema similar). Ou seja, aqui se buscar dar ao leitor uma visão de como o problema é tratado pela comunidade científica. Logo, disserta-se sobre cada uma das referências bibliográfica que serão citadas, apresentando-as individualmente (é a forma mais comum utilizada nos artigos) e fazendo as críticas justas que se possam fazer de forma a apresentar o lado positivo do seu trabalho naquele quesito criticado; ou apresentando-as em conjunto junto a análise e crítica (forma menos comum: Ex: Os trabalhos [1,2,5,7] tratam da elasticidade dos provedores de nuvem sob o ponto de vista da alocação de recursos existentes no data center. Contudo, eles tratam essa alocação de forma estática, ou seja, é necessário conhecimento a priori das necessidades do usuário para fazer a alocação otimizada. Além disso, tratam apenas da alocação intra data center, ou seja, caso o provedor possua diversos sites (data centers diferentes) essa alocação não considera a distribuição por mais do que um. Em ambos os casos, esse trabalho disponibiliza um mecanismo de tratamento dinâmico e multi-cloud).
+
+Veja ao final do artigo a utilização do arquivo texto (base de dados - arquivo .bib) contendo os metadados das referências a serem utilizadas, no formato \BibTeX utilizado, pelo \LaTeX. Nesse sentido, sua utilização se dá pelo uso do comando \verb|\ref{<referência>}|, onde \verb|<referência>| é o campo que identifica a referência bibliográfica no arquivo .bib, de acordo com o tipo de bibliografia (artigo de journal - @article, artigo de conferência - @inproceddings, etc...). Por exemplo, veja o seguinte texto:
+\textit{"Thus, the situation of video transmission services presents similar characteristics in terms of the growth of cloud services, as according to \cite{julia} in 2020 this market segment achieved approximately US\$100 billion and suggests that by 2026 this number exceed US\$200 billion. Furthermore, according to \cite{cisco_2022}, by the year 2022, Internet video traffic should reach 82\% of the total."}
+
+\section{Proposta (pode ter outros nomes)}
+\label{sec:Proposal}
+
+Aqui é tratado do que é proposto e feito. Por exemplo, se for uma arquitetura, vai se dizer quais são seus componentes, como interagem, quais são as entradas e saídas, o fluxo de dados, quem fornece o que, ou seja, o funcionamento do que é proposto. Contudo, não só. Ou seja, como será implementado isso também é descrito aqui. Quanto mais detalhes melhor. Ou seja, pode-se ter figuras, tabelas, quadros, algoritmos, etc… na explicação do que é proposto.
+
+Aqui também pode-se ter a descrição da experimentação realizada. Qual linguagem de programação, framework, pacotes, etc… foi utilizado; que \textit{hardware} foi utilizado para executar os experimentos; quais parâmetros foram utilizados (incluindo constantes numéricas, etc…) justificando-os, isto é, por que foram utilizados aqueles e não outros; quais os resultados obtidos apresentando-se em tabelas e/ou gráficos, fazendo uma análise dos mesmos em relação ao por que daqueles resultados. São esperados tabelas e gráficos nessa subseção. Em artigos onde há comparações, espera-se também uma análise estatística entre os resultados comparados para saber se de fato há relevância estatística, ou seja, se o resultado obtido com o que se propôs é, estatisticamente falando, relevante (“diferente”, ou “não é a mesma coisa”) que aquilo que se está comparando.
+
+Exemplo de inclusão de figura. A Figura \ref{fig:func_bal} apresenta a sequência de eventos da abordagem de balanceamento de carga estática baseada em requisições.
+
+\begin{figure}[H]
+    \centering 
+    \includegraphics [width=\linewidth]{diagrama_de_fluxo_EN.png}
+    \par
+    \caption{Sequência de eventos da abordagem de balanceamento de carga estática baseada em requisições}
+    \label{fig:func_bal}
+\end{figure}
+
+
+\section{Conclusão}
+\label{sec:Conclusion}
+
+Aqui se reforça o que foi feito, aludindo ao que foi alcançado em termos dos resultados esperados, ou seja, se a contribuição esperada foi alcançada. Ainda, discute/apresenta essas contribuições, deixando para o final sugestões de como o trabalho poderia melhorar (ou seja, o famoso trabalho futuro).
+
+
+%===================================================================
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEexample}
+
+\end{document}

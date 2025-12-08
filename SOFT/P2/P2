@@ -1,0 +1,68 @@
+Explique qual a diferença dos conceitos de níveis de Capacidade e níveis de Maturidade do Modelo de Referência CMMI.
+
+Os níveis de capacidade avaliam quão bem processos individuais são executados, medindo sua competência e controle em áreas específicas. Já os níveis de maturidade analisam a evolução da organização como um todo, refletindo a padronização, gestão e melhoria contínua de todos os processos. Em resumo, a capacidade foca no desempenho de processos isolados, enquanto a maturidade indica o estágio global de desenvolvimento e otimização da organização.
+
+Cálculo da Complexidade Ciclomática (McCabe)
+
+Fórmula: M = E – N + 2P ou mais simples para código estruturado:
+Estruturado: M = D + 1
+M = (nº de decisões) + 1
+
+D = número de decisões (if, while, for, case, catch, operadores lógicos com curto-circuito)
+
+Via grafo de fluxo: M = E – N + 2P
+E = arestas, N = nós, P = componentes conectados (geralmente 1)
+
+Interpretação
+
+M indica o número mínimo de casos de teste para cobertura de todos os ramos.
+
+Valores altos (tipicamente >10) sugerem código difícil de entender, manter e testar.
+
+Explique a função dos Testes Unitários, e qual a utilidade de se conhecer a complexidade ciclomática do código-fonte neste contexto.
+
+Testes unitários validam partes mínimas do código (funções, métodos, classes) de forma isolada, garantindo que cada unidade cumpra seu comportamento esperado e permitindo detectar falhas precocemente.
+
+Conhecer a complexidade ciclomatica indica quantos caminhos lógicos independentes existem, servindo para:
+
+* Estimar o número mínimo de casos de teste necessários para cobertura de ramos.
+* Identificar trechos com alta complexidade que exigem mais testes ou refatoração para reduzir riscos e custo de manutenção.
+
+Qual a diferença entre testes e inspeções de software?
+
+Testes executam o software para encontrar falhas em tempo de execução, verificando se a implementação cumpre requisitos.
+Inspeções examinam artefatos estáticos (código, documentação, design) sem execução, buscando defeitos, inconsistências ou violações de padrão antes da compilação/execução.
+
+----------------------------------------------------------------------------------------------------
+Explique quais as vantagens do modelo MPS-BR para as micro, pequenas e médias empresas de softwares.
+
+O MPS-BR oferece para micro, pequenas e médias empresas:
+
+Custo menor e etapas graduais, adequadas ao porte e orçamento.
+
+Implementação progressiva, permitindo evolução por níveis sem exigir grandes mudanças imediatas.
+
+Melhoria de processos alinhada a padrões internacionais (CMMI, ISO/IEC 12207).
+
+Aumento de qualidade e produtividade, reduzindo retrabalho e falhas.
+
+Maior competitividade em licitações e contratos que exigem certificação de processo.
+
+-----------------------------------------------------------------------------------------------------------------
+Indique uma semelhança e uma diferença entre o Teste de Sistema e o Teste de Aceitação. Além disto, nomeie e explique cada um dos tipos de Teste de Aceitação.
+
+Semelhança: ambos validam o sistema completo contra requisitos funcionais e não funcionais.
+Diferença: teste de sistema é feito pela equipe de QA para verificar conformidade técnica; teste de aceitação é feito pelo cliente/usuário para decidir se o produto será aprovado.
+
+Tipos de Teste de Aceitação:
+
+Usuário (UAT): executado pelos usuários finais para validar se o sistema atende às necessidades do negócio.
+
+Operacional/Produção: verifica rotinas de backup, instalação, recuperação e manutenção antes da entrada em produção.
+
+Contratual/Regulatório: confirma conformidade com requisitos legais, normas ou cláusulas contratuais.
+
+Alfa: realizado pelo cliente ou equipe interna em ambiente controlado, antes de liberar a versão.
+
+Beta: conduzido por usuários externos em ambiente real, para identificar problemas em uso prático.
+

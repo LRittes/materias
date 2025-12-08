@@ -1,0 +1,147 @@
+Explique qual a diferença dos conceitos de níveis de Capacidade e níveis de Maturidade do Modelo de Referência CMMI.
+Os níveis de capacidade referem-se à capacidade de execução de processos específicos, avaliando a eficiência e competência nessas áreas. Por outro lado, os níveis de maturidade abordam a consistência e eficácia global dos processos da organização, avaliando sua capacidade de gerenciamento e melhoria contínua. Enquanto os níveis de capacidade se concentram em áreas específicas, os níveis de maturidade representam a maturidade organizacional como um todo, considerando a adoção de práticas padronizadas, metas quantitativas e busca pela otimização.
+
+Explique a função dos Testes Unitários, e qual a utilidade de se conhecer a complexidade ciclomática do código-fonte neste contexto.
+
+Os testes unitários são responsáveis por verificar se partes isoladas do código estão funcionando corretamente. Já a complexidade ciclomática, ao medir a complexidade estrutural do código, ajuda a identificar áreas mais propensas a erros. Conhecendo a complexidade ciclomática, os desenvolvedores podem direcionar melhor a criação dos testes unitários, focando nas partes mais complexas, aumentando a cobertura e a qualidade dos testes.
+
+Qual a diferença entre testes e inspeções de software?
+Os testes de software são uma prática de verificação em que o software é executado com entradas específicas e os resultados são comparados com os esperados, com o objetivo de encontrar erros ou falhas. Já as inspeções de software são uma prática de revisão estática do código ou documentação, onde uma equipe de revisores examina de forma sistemática o material em busca de erros, violações de padrões ou problemas de qualidade. Enquanto os testes focam na execução do software, as inspeções concentram-se na análise e revisão do código-fonte ou da documentação para encontrar problemas antes da execução do software.
+
+Explique quais as vantagens do modelo MPS-BR para as micro, pequenas e médias empresas de softwares.
+
+O modelo MPS-BR (Melhoria de Processo do Software Brasileiro) oferece vantagens significativas para as micro, pequenas e médias empresas de software. Ele fornece um caminho estruturado para melhorar os processos de desenvolvimento, resultando em maior eficiência, qualidade e competitividade. O MPS-BR é adaptável às necessidades específicas das empresas, permitindo uma implementação gradual de melhorias. O modelo também promove a padronização, a documentação e a gestão de riscos, tornando-se uma referência confiável para a melhoria contínua dos processos e a conquista da excelência no desenvolvimento de software.
+
+ndique uma semelhança e uma diferença entre o Teste de Sistema e o Teste de Aceitação. Além disto, nomeie e explique cada um dos tipos de Teste de Aceitação.
+Uma semelhança entre o Teste de Sistema e o Teste de Aceitação é que ambos são realizados para avaliar se o sistema atende aos requisitos estabelecidos. A diferença está no foco e no momento em que são executados. O Teste de Sistema é executado pelos desenvolvedores ou testadores para verificar se o sistema está funcionando corretamente, enquanto o Teste de Aceitação é conduzido pelos usuários finais ou pelos clientes para validar se o sistema atende às suas necessidades e expectativas.
+
+Tipos de Teste de Aceitação:
+
+    Teste de Aceitação do Usuário (UAT): É realizado pelos usuários finais para verificar se o sistema atende aos seus requisitos funcionais e de negócios;
+    Teste de Aceitação do Cliente (CAT): É realizado pelo cliente para garantir que o sistema atenda aos critérios de aceitação definidos no contrato ou acordo;
+    Teste de Aceitação Regressivo: É executado após as modificações ou atualizações no sistema, para garantir que as funcionalidades existentes ainda estejam funcionando corretamente;
+    Teste de Aceitação Alfa e Beta: O teste de aceitação alfa é realizado em um ambiente controlado, enquanto o teste beta é conduzido pelos usuários finais em um ambiente real, antes do lançamento oficial do sistema. Ambos têm como objetivo identificar problemas e coletar feedback dos usuários.
+
+Com base no conteúdo do PDF:
+
+### **CBO (Coupling Between Objects)**
+
+> Conta o número de classes das quais `A` depende sintaticamente.
+> Critérios: herança, atributos, parâmetros, tipos de retorno, exceções, criação de objetos etc.
+
+Classe:
+
+```java
+class A extends B {
+  C f1, f2, f3;
+  void m1(D p) { usa f1 e f2 }
+  void m2(E p) { usa f2 e f3 }
+  void m3(F p) { usa f3 }
+}
+```
+
+**Dependências:**
+
+* Superclasse: `B`
+* Atributos: `C`
+* Parâmetros: `D`, `E`, `F`
+
+**CBO(A) = 5**
+
+---
+
+### **LCOM (Lack of Cohesion of Methods)**
+
+> LCOM = número de pares de métodos que **não compartilham** atributos.
+> ( A(f) ) = conjunto de atributos usados por cada método.
+
+A(f):
+
+* m1 → {f1, f2}
+* m2 → {f2, f3}
+* m3 → {f3}
+
+Pares:
+
+* (m1, m2): compartilham f2 → coesos
+* (m1, m3): nenhum atributo comum → não coesos
+* (m2, m3): compartilham f3 → coesos
+
+Número de pares não coesos = 1
+
+→ **LCOM = 1**
+
+---
+
+✅ **Resposta final:**
+
+* **CBO = 5**
+* **LCOM = 1**
+
+**Classe A**
+
+Atributos usados por método:
+
+* f() → {x}
+* g() → {x}
+* h() → {x}
+
+Todos os pares compartilham o mesmo atributo `x`.
+→ Nenhum par com conjuntos disjuntos.
+→ **LCOM(A) = 0** (alta coesão)
+
+---
+
+**Classe B**
+
+Atributos usados por método:
+
+* f() → {x}
+* g() → {y}
+* h() → {z}
+
+Nenhum par compartilha atributos.
+→ Todos os pares disjuntos.
+Número de pares = 3 → (f,g), (f,h), (g,h)
+→ **LCOM(B) = 3** (baixa coesão)
+
+---
+
+✅ **Conclusão:**
+A **classe A é mais coesa**, pois todos os métodos utilizam o mesmo atributo (LCOM = 0), enquanto a classe B possui métodos totalmente independentes (LCOM = 3).
+
+--------------------------------------------------------------------------------------
+Mapeamento dos Nós (Números)
+
+Nó 1 e Nó 2: Representam os blocos de inicialização. São as primeiras instruções executadas em sequência antes que qualquer decisão seja tomada.
+
+
+
+Nó 3: Marca o início do loop Faça-Enquanto. É um ponto de controle que gerencia a repetição.
+
+
+Nó 4: É o primeiro bloco de processamento dentro do corpo do loop (incremente total.entrada).
+
+
+Nó 5: É o ponto de decisão do Se (If). O fluxo do programa se divide aqui: ele irá para o Nó 7 (se for verdadeiro) ou pulará para o Nó 8 (se for falso).
+
+
+Nó 7: Representa o bloco "Então" (o que fazer se a condição do Nó 5 for verdadeira).
+
+Nó 8: É o ponto de junção após o Fim-Se (implícito). Este bloco é executado independentemente de a condição do Nó 5 ter sido verdadeira ou falsa. Também é o último bloco dentro do loop.
+
+
+Nó 9: Representa o fim do loop (Fim-Enquanto). Neste ponto, o fluxo de controle volta para o Nó 3 (a condição do loop) para decidir se repete ou sai.
+
+
+Nó 10: É o segundo ponto de decisão (Se total.válidas > 0). Este nó só é alcançado após o loop (Nó 9) ter terminado.
+
+
+Nó 11: O bloco "Então" da segunda decisão (se o Nó 10 for verdadeiro).
+
+
+Nó 12: O bloco "Senão" (Else) da segunda decisão (se o Nó 10 for falso).
+
+
+Nó 13: O ponto de junção final (Fim-Se). É para onde o fluxo converge após a execução do Nó 11 ou do Nó 12, levando ao fim do procedimento.
+

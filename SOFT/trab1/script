@@ -1,0 +1,55 @@
+**Slide 1 – Capa**
+“Boa tarde a todos, me chamo Leandro e hoje vou apresentar o Padrão de Projeto Composite.”
+
+---
+
+**Slide 2 – Sumário**
+“Esta é a estrutura da apresentação: estarei mostrando seu contexto, o problema que resolve, a solução, prós e contras, como implementar e, por fim, as referências.”
+
+---
+
+**Slide 3 – Contexto**
+O padrão Composite foi formalizado pela chamada Gang of Four — Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides — no livro Design Patterns: Elements of Reusable Object-Oriented Software, de 1994.
+Eles apresentaram esse padrão como solução para tratar objetos individuais e composições de forma uniforme, facilitando a manutenção e a escalabilidade dos sistemas.
+No desenvolvimento de software, é comum precisarmos representar hierarquias do tipo parte-todo.
+Hierarquia parte-todo é uma estrutura onde objetos podem ser compostos por outros objetos do mesmo tipo, formando uma árvore.
+Um exemplo claro é um sistema de arquivos: um diretório pode conter tanto arquivos quanto outros subdiretórios, formando uma árvore. O mesmo acontece em interfaces gráficas, Em documentos de texto, Estruturas organizacionais seguem a mesma lógica, com empresas, departamentos, equipes e funcionários.
+
+---
+
+**Slide 4 – Problema**
+Quando lidamos com hierarquias do tipo parte-todo sem o uso de um padrão adequado, pode gerar alguns problemas, como por exemplo:
+
+O código cliente fica inflado, verboso e difícil de ler.
+Surge baixa coesão e alto acoplamento, já que o cliente depende diretamente das classes concretas e não das interfaces.
+A manutenção se complica, porque qualquer mudança na hierarquia exige alterações em diferentes pontos do código.
+A iteração sobre os elementos também se torna complexa, caso precise aplicar uma operação, seja em um objeto individual ou composto.
+
+---
+
+**Slide 5 – Solução**
+“A solução é organizar a hierarquia em três elementos principais:
+
+* O **Componente (Component)**, que define a interface comum;
+* A **Folha (Leaf)**, que representa os objetos finais, sem filhos;
+* O **Composto (Composite)**, que agrupa folhas e outros compostos, formando a hierarquia.
+  Assim, o cliente pode tratar todos os elementos de forma uniforme.”
+
+---
+
+**Slide 6 – Prós e Contras**
+“Entre os prós: o padrão traz uniformidade e simplicidade para o cliente, facilita a adição de novos componentes, permite hierarquias recursivas e deixa o código mais limpo e manutenível.
+Entre os contras: 
+pode levar a um design excessivamente genérico, É difícil impor restrições sobre o que pode ser filho de quem. Por exemplo, nada impede um “Botão” de conter outro “Botão”, mesmo que isso não faça sentido lógico. Como a interface é genérica, o compilador não impede a adição de componentes inadequados.
+torna difícil restringir o tipo de filhos em um composto e pode impactar no desempenho em estruturas muito grandes, A estrutura recursiva exige percorrer toda a árvore para executar certas operações, o que aumenta o custo computacional, tornando a execução mais lenta em comparação com uma estrutura específica.
+
+---
+
+**Slide 7 – Implementação**
+“A implementação segue criando a interface do componente, as classes folha e composto. O cliente então interage apenas com a interface, sem se preocupar com a diferença entre um objeto simples ou uma composição. Aqui podemos ver exemplos práticos de saída e como o padrão organiza os elementos.”
+
+---
+
+**Slide 8 – Referências**
+“Estas foram as referências utilizadas, como Refactoring.Guru, SourceMaking e outros materiais sobre o padrão Composite. Com isso encerro a apresentação.”
+

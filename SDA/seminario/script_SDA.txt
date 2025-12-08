@@ -1,0 +1,71 @@
+Quando falamos 'Serverless', não estamos falando de uma única tecnologia, mas de um 'guarda-chuva' que cobre dois tipos principais de serviços: FaaS e BaaS.
+
+FaaS (Functions as a Service): Este é o 'cérebro' do serverless. É onde nosso código é executado.
+
+BaaS (Backend as a Service): São os serviços de suporte gerenciados que usamos.
+
+Vamos ver cada um.
+
+---------------------
+
+FaaS é o coração da computação serverless.
+
+O desenvolvedor escreve e implanta pequenas unidades de código (funções) em uma plataforma
+
+Essas funções são "adormecidas" e não custam nada até que sejam ativadas por um "gatilho" (trigger).
+
+O ponto chave é que elas são orientadas a eventos que ativam os triggers. Um evento pode ser qualquer coisa: um usuário acessando uma API, um novo arquivo sendo salvo, ou uma nova entrada em um banco de dados.
+
+As funções tem duas caracteristicas e são tipicamente:
+
+Efêmeras: Elas "acordam", executam a tarefa e "dormem" novamente.
+
+Stateless: Elas não armazenam dados ou estado entre execuções. 
+
+Exemplos de Plataformas: AWS Lambda, Google Cloud Functions, Azure Functions.
+
+------------------------
+
+Uma função sozinha não faz muito. Ela precisa salvar dados, autenticar usuários, armazenar arquivos.
+
+É aí que entra o BaaS. São os serviços prontos que nossas funções utilizam.
+
+Em vez de instalar e gerenciar um banco de dados, nós usamos um BaaS como o DynamoDB ou o Firestore.
+
+Em vez de configurar um servidor web para upload, usamos um BaaS de armazenamento como o S3.
+
+----------
+
+Aqui é um exemplo de arquitetura de um serviço que utiliza serverless, nesse caso era de uma aplicação que fazia analise de dados financeiros.
+
+Basicamente o que está acontecendo aqui é o seguinte:
+
+vamos supor que voce quer processar um arquivo CSV com 1 milhão de linhas de transações nesse software.
+então voce faz o upload do arquivo e sistema pede uma url segura e assim ele faz o upload direto para o primeiro S3, dessa forma fica mais performatico pois não precisa mandar para o servidor de aplicação.
+
+Assim que o upload termina, a aplicação envia um comando "Iniciar Importação" para o API Gateway, informando o nome do arquivo que acabou de subir (ex: {"arquivo": "transacoes_outubro.csv"}).
+
+O API Gateway recebe essa chamada e dispara a primeira função Lambda.
+
+Esta Lambda é muito rápida. Sua única função é registrar a tarefa. Ela cria uma mensagem (ex: "Por favor, processe o arquivo 'transacoes_outubro.csv'") e a coloca na fila SQS (Standard).
+
+Esta é a sala de espera principal. O SQS (Simple Queue Service) armazena a mensagem com segurança. Isso desacopla o pedido inicial do processamento real.
+
+(Workers): Este é o coração do sistema. Um conjunto de funções Lambda (Workers) fica "ouvindo" a fila SQS. Assim que uma tarefa aparece, um worker a "pega".
+
+Cada worker lê o arquivo CSV do S3, processa as linhas e armazena resultados parciais ou o status do progresso no DynamoDB
+
+Conforme os workers terminam de processar os dados, eles precisam salvar os resultados finais no banco de dados principal (o Aurora). Para evitar um "caos" de escrita, eles não escrevem diretamente. Eles enviam os resultados processados para uma segunda fila, a SQS (FIFO).
+
+Lambda (Database writer): Esta Lambda é acionada pela fila FIFO. Ela pega os resultados, um por um, na ordem correta, e os insere de forma segura e ordenada no banco de dados Aurora PostgreSQL.
+
+Aurora PostgreSQL: Este é o banco de dados relacional "de verdade" da aplicação, onde os relatórios finais e os dados consolidados são armazenados permanentemente.
+
+O usuário que subiu o arquivo ainda está na tela da aplicação, olhando para uma barra de progresso. Como ele sabe que terminou?
+
+Lambda (notify-subscribers): Após a Lambda anterior salvar os dados no Aurora, ela dispara uma última função Lambda.
+
+API Gateway (WebSockets): Esta Lambda de notificação envia uma mensagem (ex: "Seu relatório 'transacoes_outubro.csv' está pronto!") para um API Gateway (WebSockets).
+
+O WebSocket "empurra" essa mensagem instantaneamente para a Aplicação do usuário
+

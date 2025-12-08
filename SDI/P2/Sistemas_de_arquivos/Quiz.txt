@@ -1,0 +1,100 @@
+1. Definição e Objetivo dos SADs
+
+P1: O que é um Sistema de Arquivos Distribuídos (SAD) e qual é seu objetivo principal?
+
+R1: Um Sistema de Arquivos Distribuídos permite que os programas armazenem e acessem arquivos remotos exatamente como se fossem arquivos locais. O objetivo principal é que os clientes possam acessar os arquivos de qualquer ponto da rede, mantendo o desempenho e a segurança compatíveis com os sistemas de arquivos locais.
+
+P2: Quais desafios são inerentes aos projetos de armazenamento de arquivos remotos em larga escala?
+
+R2: Os projetos de armazenamento de arquivos remotos em larga escala, tanto para leitura quanto para escrita, envolvem desafios como Balanceamento de Carga, Confiabilidade, Disponibilidade e Segurança.
+
+2. Requisitos Fundamentais dos SADs
+
+P3: O que significa o requisito de Transparência em um Sistema de Arquivos Distribuídos e quais são seus tipos?
+
+R3: A Transparência é um requisito crucial que permite que o cliente interaja com arquivos remotos como se fossem locais. Os tipos de transparência incluem:
+• Transparência de acesso.
+• Transparência de localização.
+• Transparência de desempenho.
+• Transparência de mudança de escala.
+
+P4: Qual a importância da Replicação de Arquivos e quais vantagens ela oferece?
+
+R4: Em um serviço de arquivos que suporta replicação, um arquivo pode ter várias cópias de seu conteúdo em diferentes locais. As vantagens dessa replicação são escalabilidade, tolerância a falhas e balanceamento de carga.
+
+P5: Qual desafio a replicação de arquivos introduz em relação à Consistência?
+
+R5: Enquanto os sistemas de arquivos convencionais oferecem a semântica de atualização de cópia única (one-copy), a replicação ou o armazenamento em cache em diferentes locais gera um atraso inevitável na propagação das modificações feitas, introduzindo desafios de consistência.
+
+3. Arquitetura do Serviço de Arquivos
+
+P6: Quais são os três componentes principais da arquitetura de um serviço de arquivos distribuídos?
+
+R6: A arquitetura é estruturada em três componentes principais:
+1. Serviço de arquivos plano (flat file service).
+2. Serviço de diretório.
+3. Módulo cliente.
+
+P7: Qual a função do Serviço de Arquivos Plano e como ele identifica os arquivos?
+
+R7: O Serviço de Arquivos Plano se concentra na implementação de operações sobre o conteúdo dos arquivos. Ele usa Identificadores Exclusivos de Arquivo (UFIDs) para referenciar os arquivos em todas as requisições de operações.
+
+P8: Cite e descreva duas operações típicas do Serviço de Arquivos Plano.
+
+R8: Duas operações típicas são:
+• Create() -> FileId: Cria um novo arquivo com comprimento 0 e entrega um UFID para ele.
+• Write(FileId, i, Data): Escreve uma sequência de Data em um arquivo, começando no item i, estendendo o arquivo se necessário.
+
+P9: Qual a função do Serviço de Diretório e qual operação permite obter o identificador de um arquivo?
+
+R9: O Serviço de Diretório fornece um mapeamento entre nomes textuais de arquivos e seus UFIDs. Os clientes usam a operação Lookup(Dir, Name) -> FileId para localizar o nome textual em um diretório e retornar o UFID relevante.
+
+4. Estudo de Caso: Network File System (NFS)
+
+P10: Qual o propósito principal do Network File System (NFS) e como é o relacionamento cliente-servidor em sua arquitetura?
+
+R10: O NFS fornece acesso transparente a arquivos remotos para programas e clientes executados em sistemas operacionais como UNIX. O relacionamento cliente-servidor é simétrico, o que significa que qualquer computador na rede pode atuar tanto como cliente quanto como servidor.
+
+P11: Qual o papel do Sistema de Arquivos Virtual (VFS) na arquitetura NFS?
+
+R11: O VFS é um módulo localizado no núcleo do Sistema Operacional (SO) que distingue arquivos locais de arquivos remotos. Ele é responsável por transformar os identificadores de arquivo usados pelo NFS em identificadores internos utilizados pelos sistemas de arquivos hospedeiros.
+
+P12: Explique o conceito de montagem remota no contexto do NFS, usando o exemplo dos Servidores 1 e 2.
+
+R12: A montagem remota permite que uma subárvore de um servidor seja acessível como parte da hierarquia de diretórios local do cliente. Por exemplo, a subárvore /export/people no Servidor 1 pode ser montada no diretório local /usr/students do Cliente. Da mesma forma, a subárvore /nfs/users do Servidor 2 pode ser montada em /usr/staff no Cliente.
+
+P13: Qual operação do protocolo NFS (Versão 3) é usada para obter os atributos de um arquivo no servidor, de forma similar à chamada de sistema stat do UNIX?
+
+R13: A operação é getattr(fh) -> attr, que retorna os atributos do arquivo identificado pelo file handle fh.
+
+5. Armazenamento na Nuvem e Modelos de Serviço
+
+P14: No contexto dos modelos de serviço em nuvem, qual modelo está associado ao Acesso a Arquivos e cite exemplos?
+
+R14: O modelo de serviço associado ao Acesso a Arquivos é o SaaS (Software como Serviço) [10.2]. Exemplos incluem Google Drive, Dropbox e OneDrive [10.2].
+
+P15: O modelo IaaS (Infraestrutura como Serviço) lida com quais recursos e qual é a abstração de armazenamento típica neste nível?
+
+R15: O IaaS gerencia recursos como Máquinas Virtuais (VM), Armazenamento (bloco), CPU, Memória, Disco e Largura de Banda [10.2]. A abstração de armazenamento típica é o Acesso a blocos, tanto na Nuvem quanto em Rede Local (DAS, NAS, SAN) [10.2].
+
+6. Estudo de Caso: Dropbox
+
+P16: Quais são três características de otimização de transferência que o Dropbox suporta, segundo a comparação com outros clientes de acesso a arquivos?
+
+R16: O Dropbox suporta:
+1. Sincronização na LAN (Lansync).
+2. Sincronização incremental.
+3. Deduplicação do lado do cliente.
+
+P17: Quais são alguns dos componentes-chave na arquitetura do lado do cliente do Dropbox?
+
+R17: A arquitetura do Dropbox inclui componentes como:
+• Observador (1): Monitora a estrutura de diretório no disco local.
+• Motor de Sincronia (2).
+• Motor de Hash (3).
+• Motor de Lista (5).
+• Módulo de Transporte (6): Interage com o provedor SaaS de Sincronização de Arquivos.
+
+P18: O Dropbox é um Sistema de Arquivos Distribuídos? Qual sistema ele utiliza para essa função?
+
+R18: Sim. O Dropbox utiliza o S3FS como seu sistema de arquivos distribuídos.

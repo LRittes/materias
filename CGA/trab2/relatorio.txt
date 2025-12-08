@@ -1,0 +1,4 @@
+dataset: wine
+
+pre-processamento:
+	normalizar o atributo 'free_sulfur_dioxide' e 'total_sulfur_dioxide'

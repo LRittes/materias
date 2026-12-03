@@ -1,0 +1,11 @@
+COMO ABRIR NO OVERLEAF
+
+1. Crie um projeto usando a opção de upload de projeto.
+2. Selecione sbc_template_overleaf.zip.
+3. Abra main.tex e compile com pdfLaTeX.
+
+O projeto é independente: a formatação está no preâmbulo de main.tex.
+Foram preservados os textos de exemplo, autores, anotações destacadas, figuras e referências do DOCX.
+A tabela permanece como imagem, como no arquivo original.
+A numeração de seções, figuras e tabela é automática.
+As quebras de linha e de página podem diferir do Word.

@@ -1,0 +1,489 @@
+% Projeto convertido de sbc_template_ALTERADO.docx.
+% Compilador: pdfLaTeX. Arquivo principal: main.tex.
+% Formatação definida aqui para dispensar arquivos .sty externos.
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazil.ldf}{
+  \usepackage[english,brazil]{babel}
+}{
+  \usepackage[english]{babel}
+  \babelprovide[import=pt-BR,main]{brazil}
+}
+\usepackage[top=3.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\normalfont\fontsize{13}{15}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14}\selectfont\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\captionsetup{font={sf,bf,footnotesize},labelfont=bf,labelsep=period,margin=0.8cm,skip=6pt,justification=justified,singlelinecheck=true}
+\addto\captionsbrazil{\renewcommand{\tablename}{Table}}
+\newcommand{\hl}[1]{\colorbox{yellow}{#1}}
+\begin{document}
+\begin{center}
+\vspace*{12pt}
+{\fontsize{16}{19}\selectfont\bfseries Protótipo de um jogo para auxílio na aprendizagem de matemática\par}
+\vspace{12pt}
+{\bfseries Caio Marquiafave Carregari\textsuperscript{1}, Clidenor Barbosa de Melo Neto\textsuperscript{1}, Elisandro Raizer da Cruz Junior\textsuperscript{1}, José Augusto Laube\textsuperscript{1}, Leandro Ribeiro Rittes\textsuperscript{1} \par}
+\vspace{12pt}
+\textsuperscript{1}Universidade do Estado de Santa Catarina (UDESC)
+
+\par\vspace{6pt}
+{\ttfamily\fontsize{10}{12}\selectfont \ caio.carregari0@edu.udesc.br, clidenor.neto100@edu.udesc.br, elisandro.junior@edu.udesc.br, jose.laube17@edu.udesc.br, leandro.rittes1990@edu.udesc.br\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{0.8cm}\setlength{\rightmargin}{0.8cm}}
+\item[]\itshape \textbf{Resumo.} 
+\end{list}
+
+\section{Introdução}
+
+
+
+\section{Entrega da 1ª semana}
+
+\subsection{Definição preliminar do tema e
+público-alvo}
+O projeto tem como objetivo desenvolver um protótipo de jogo digital educativo, acessível pelo navegador, para auxiliar na aprendizagem de Matemática de estudantes do 6º ano do Ensino Fundamental da rede pública municipal de Joinville. A proposta reúne desafios matemáticos e a exploração de locais de Joinville, estimulando o raciocínio lógico, a resolução de problemas e o conhecimento sobre a cidade.
+
+Os conteúdos abordados serão selecionados com base no Currículo da Rede Municipal de Ensino de Joinville (Joinville, 2022) , considerando sua organização em três trimestres. Os trimestres estão associados aos temas esporte, cultura e ambiente, respectivamente. Para o trabalho final da disciplina de Informática na Educação, o protótipo concentra-se no primeiro trimestre e no percurso do Centreventos Cau Hansen.
+
+\section{Entrega da 2ª semana}
+
+
+\subsection{Benchmark com outros produtos de mercado}
+
+Foram selecionados os jogos Prodigy Math e Matific Play
+para comparação com o protótipo proposto. A análise
+considerou a apresentação dos desafios, a interação com
+os elementos das atividades e os recursos de progressão.
+Esses aspectos ajudam a definir como organizar um jogo
+no qual o estudante poderá explorar locais de Joinville e praticar
+conteúdos matemáticos por meio de desafios.
+
+\subsubsection{Prodigy Math}
+
+O Prodigy Math combina uma aventura com a resolução de
+questões matemáticas. Nas telas exploradas, o jogador
+participa de uma batalha e recebe a orientação de responder
+a questões para recuperar magia, conforme apresentado na
+Figura~\ref{fig:prodigy}. A questão registrada utiliza
+figuras e alternativas de resposta, além de disponibilizar
+ferramentas de anotação. Segundo a Prodigy Education
+([s. d.]), a plataforma também oferece questões adaptativas
+e recursos de acompanhamento para professores.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+        {prodigy_batalha.png}
+
+    \vspace{0.3cm}
+
+    \includegraphics[width=0.85\textwidth]
+        {prodigy_questao.png}
+    \caption{Batalha e questão matemática no Prodigy Math.}
+    \label{fig:prodigy}
+    \caption*{Fonte: capturas de tela realizadas pelo autor
+    no Prodigy Math (2026).}
+\end{figure}
+
+O jogo foi escolhido por mostrar como a resolução de
+questões pode estar associada a um objetivo dentro da
+experiência de jogo. Essa característica se aproxima
+da proposta de utilizar desafios matemáticos para
+incentivar a participação do estudante. No protótipo,
+essa ideia poderá ser adaptada por meio de indicadores
+de progresso ou recompensas pela conclusão das atividades.
+A diferença está na organização prevista: enquanto a
+experiência observada no Prodigy se desenvolve em uma
+aventura com batalhas, o protótipo terá acesso direto
+aos desafios por meio de trimestres e percursos em um mapa
+de Joinville, seguindo a proposta curricular do 6º ano.
+
+\subsubsection{Matific Play}
+
+Na exploração da Matific, foram observadas uma página
+de seleção de atividades e uma atividade executada no
+Matific Play. A página apresenta opções de ano escolar
+e cartões com imagens, títulos e categorias, como mostra
+a Figura~\ref{fig:matific-selecao}. Segundo a Matific
+([s. d.]), o Matific Play permite selecionar atividades
+e compartilhar um código para que os participantes
+acessem uma sessão.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+        {matific_selecao.png}
+    \caption{Página de seleção de atividades da Matific,
+    com a opção Educação Infantil selecionada.}
+    \label{fig:matific-selecao}
+    \caption*{Fonte: captura de tela realizada pelo autor
+    no site da Matific (2026).}
+\end{figure}
+
+Na atividade registrada, o jogador precisa ligar
+13 interruptores para aumentar a iluminação do cenário.
+A resposta é construída pela interação com os objetos,
+e a conclusão correta é acompanhada por uma animação
+de estrelas, conforme a Figura~\ref{fig:matific-atividade}.
+As telas foram utilizadas para observar a interação e
+o retorno visual, pois o exercício de contagem apresentado
+não representa o nível de dificuldade pretendido para
+os desafios do 6º ano.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+        {matific_inicio.png}
+
+    \vspace{0.3cm}
+
+    \includegraphics[width=0.85\textwidth]
+        {matific_resposta.png}
+    \caption{Atividade do Matific Play antes e após
+    a seleção dos 13 interruptores.}
+    \label{fig:matific-atividade}
+    \caption*{Fonte: capturas de tela realizadas pelo autor
+    no Matific Play (2026).}
+\end{figure}
+
+A Matific foi escolhida pela organização visual das
+atividades e pela possibilidade de responder aos desafios
+manipulando elementos do cenário. Essas características
+se aproximam da proposta de oferecer conteúdos clicáveis
+e atividades interativas. No protótipo, o estudante
+selecionará um trimestre e um caminho associado a um local
+da cidade e a uma área da Matemática. Nesta versão, o percurso
+disponível é o do Cau Hansen. A principal diferença será o
+recorte adotado: o projeto será direcionado ao 6º ano
+e organizado conforme a distribuição dos conteúdos
+no currículo municipal de Joinville (Joinville, 2022).
+
+\subsection{Trabalhos científicos correlatos}
+
+Foram selecionados dois estudos brasileiros recentes
+que apresentam o desenvolvimento e a utilização de
+jogos digitais para o ensino de Matemática. A análise
+considerou a organização dos desafios, as formas de
+interação e os resultados relatados, buscando identificar
+contribuições para o protótipo proposto neste trabalho.
+
+\subsubsection{Mistério das Frações}
+
+Pedro e Oliveira (2025), no artigo \textit{Mistério das
+frações: um jogo digital para aprendizagem ativa da
+matemática no ensino fundamental}, apresentam um jogo
+voltado ao ensino de frações para estudantes do 6º ano.
+O desenvolvimento ocorreu no Construct 3, seguindo a
+abordagem de Produto Mínimo Viável (MVP), que prioriza
+uma versão inicial com as funcionalidades essenciais.
+O jogo utiliza cenários em duas dimensões, nos quais
+o jogador explora o ambiente, supera obstáculos e
+resolve desafios relacionados à identificação de
+frações e à coleta de partes de uma unidade.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+        {misterio_fracoes.png}
+    \caption{Cenário de exploração do jogo
+    Mistério das Frações.}
+    \label{fig:misterio-fracoes}
+    \caption*{Fonte: Pedro e Oliveira (2025, p. 38).}
+\end{figure}
+
+A avaliação envolveu 150 estudantes e utilizou
+questionários com questões abertas e observação direta.
+O foco dessa etapa foi analisar a usabilidade, a clareza
+das instruções e o engajamento. Os autores relataram
+boa aceitação e identificaram melhorias necessárias,
+como ampliar a variedade de desafios, ajustar a
+progressão da dificuldade e oferecer mais opções de
+personalização. A avaliação específica dos ganhos de
+aprendizagem foi indicada como uma etapa futura.
+
+O estudo foi escolhido por apresentar o processo de
+construção de uma versão inicial de jogo educativo,
+aproximando-se da proposta deste trabalho. Ambos
+utilizam desafios interativos para apoiar a compreensão
+de conteúdos matemáticos. A diferença está na
+organização: o Mistério das Frações concentra suas
+atividades em um conteúdo e utiliza fases de exploração,
+enquanto o protótipo proposto organiza as atividades por
+trimestre e por caminhos associados a locais da cidade. O artigo
+também contribui ao destacar a importância de instruções
+claras e de uma dificuldade adequada ao público.
+
+\subsubsection{Dina: Mistérios em Pernambuco}
+
+Cavalcante e Alencar (2024), no artigo \textit{O potencial
+pedagógico de um jogo digital no ensino da Matemática},
+apresentam o jogo \textit{Dina: Mistérios em Pernambuco}.
+A proposta combina uma narrativa de aventura com enigmas
+matemáticos, envolvendo conhecimentos como geometria
+e multiplicação. Após uma revisão bibliográfica sobre
+jogos educativos, os autores desenvolveram o recurso
+e realizaram sua aplicação com estudantes, incluindo
+turmas do 6º e do 7º ano. A investigação utilizou
+observação e instrumentos de coleta, como questionários,
+para analisar a interação dos participantes com o jogo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]
+        {dina_desafio.png}
+    \caption{Primeiro desafio do jogo
+    Dina: Mistérios em Pernambuco.}
+    \label{fig:dina-desafio}
+    \caption*{Fonte: Cavalcante e Alencar (2024, p. 10).}
+\end{figure}
+
+Durante a aplicação, foram observados interesse pelos
+cenários e personagens, participação na resolução dos
+enigmas e uso de diferentes estratégias. Também surgiram
+dificuldades relacionadas aos conteúdos e aos comandos,
+o que exigiu orientações e o uso das dicas disponíveis.
+Os resultados apontaram indícios de contribuição para
+o envolvimento e a exploração dos conceitos matemáticos,
+mas os autores reconheceram a necessidade de novos
+estudos para compreender melhor os efeitos sobre
+a aprendizagem.
+
+A escolha desse artigo se justifica pela presença de
+diferentes conteúdos matemáticos em uma mesma experiência.
+Essa característica se aproxima da intenção de reunir
+atividades de diversas áreas no protótipo. Entretanto,
+no jogo analisado, os desafios acompanham a narrativa,
+enquanto neste trabalho o acesso será organizado por
+trimestres e caminhos em um mapa. As dicas presentes no
+jogo analisado também exemplificam uma forma de orientar
+o estudante durante a resolução de problemas.
+
+\section{Entrega da 3ª semana --- Concepção do produto}
+
+O jogo relaciona a prática de Matemática ao conhecimento de lugares de Joinville. A organização acompanha os três trimestres da rede municipal: o primeiro é associado ao esporte, o segundo à cultura e o terceiro ao ambiente. O desenvolvimento do protótipo está concentrado no primeiro trimestre.
+
+No mapa do primeiro trimestre são apresentados cinco caminhos, associados a grandes áreas da Matemática. Nesta etapa, somente o percurso do Centreventos Cau Hansen está disponível. Nele, o estudante acessa 15 questões e conquista uma peça de quebra-cabeça a cada questão concluída. Ao reunir as 15 peças, forma-se uma imagem do local e é possível acessar informações sobre sua história. O número de peças conquistadas indica o avanço no percurso, sem constituir, por si só, uma medida da aprendizagem.
+
+\subsection{Casos de uso preliminares}
+
+O estudante é o ator principal e interage com o jogo por meio das seguintes ações previstas:
+\begin{itemize}
+    \item \textbf{UC01 --- Selecionar trimestre e caminho:} escolher um trimestre e acessar um dos caminhos disponíveis no mapa. O percurso desenvolvido nesta etapa é o do Cau Hansen, no primeiro trimestre.
+    \item \textbf{UC02 --- Resolver questão:} selecionar uma das 15 questões do percurso e responder ao desafio matemático apresentado.
+    \item \textbf{UC03 --- Acompanhar o quebra-cabeça:} consultar as peças conquistadas ao concluir questões e visualizar a imagem formada ao completar o percurso.
+    \item \textbf{UC04 --- Conhecer o local:} acessar, após a conclusão do quebra-cabeça, um texto com informações sobre o Centreventos Cau Hansen.
+\end{itemize}
+
+\subsection{Telas do protótipo}
+
+As telas a seguir apresentam a proposta atual de navegação e ilustram o percurso desenvolvido para o primeiro trimestre. Os demais trimestres e caminhos compõem a organização prevista, mas não são o foco desta versão.
+
+\subsubsection{Seleção do trimestre e do caminho}
+
+A tela inicial (Figura~\ref{fig:tela-inicio}) apresenta os três trimestres e seus respectivos temas: esporte, cultura e ambiente. O mapa é uma representação ilustrativa da cidade.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/tela_inicial.jpg}
+    \caption{Tela inicial de seleção do trimestre.}
+    \label{fig:tela-inicio}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+Ao selecionar o primeiro trimestre, o estudante visualiza o mapa da Figura~\ref{fig:mapa}, com cinco locais associados às áreas de Números, Álgebra, Geometria, 'Grandezas e Medidas' e 'Probabilidade e Estatística'. O caminho disponível nesta versão é o Centreventos Cau Hansen, associado à Álgebra.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/primeiro_trimestre.jpg}
+    \caption{Mapa dos caminhos do primeiro trimestre.}
+    \label{fig:mapa}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+\subsubsection{Percurso e questões}
+
+Ao acessar o Cau Hansen, o estudante encontra as 15 questões do percurso e um botão para consultar o quebra-cabeça e a quantidade de peças conquistadas (Figura~\ref{fig:percurso}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/percurso_questoes.jpg}
+    \caption{Seleção das questões do percurso do Cau Hansen.}
+    \label{fig:percurso}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+A Figura~\ref{fig:questao} apresenta um exemplo de questão, com enunciado e alternativas. O estudante seleciona uma resposta para resolver o desafio.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/questao_exemplo.jpg}
+    \caption{Exemplo de questão matemática do percurso.}
+    \label{fig:questao}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+\subsubsection{Quebra-cabeça e história do local}
+
+Cada questão concluída concede uma peça do quebra-cabeça. A Figura~\ref{fig:parcial} ilustra o acompanhamento do progresso com uma das 15 peças conquistada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/quebra_cabeca_parcial.jpg}
+    \caption{Quebra-cabeça com uma peça conquistada.}
+    \label{fig:parcial}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+Quando as 15 questões são concluídas, a imagem do Centreventos Cau Hansen é revelada (Figura~\ref{fig:completo}). A tela oferece o botão ``Saiba mais'', que abre informações sobre o local, e a opção de retorno ao mapa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/quebra_cabeca_completo.jpg}
+    \caption{Quebra-cabeça completo do Centreventos Cau Hansen.}
+    \label{fig:completo}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+A tela de informações (Figura~\ref{fig:historia}) apresenta aspectos da história e dos usos culturais e esportivos do Centreventos. Assim, a recompensa pelo percurso também abre espaço para conhecer um local da cidade.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{new/historia_cau_hansen.jpg}
+    \caption{Informações sobre o Centreventos Cau Hansen.}
+    \label{fig:historia}
+    \caption*{Fonte: elaboração própria (2026).}
+\end{figure}
+
+\subsection{Planejamento preliminar de interação com o usuário}
+
+O estudante seleciona o primeiro trimestre e, no mapa, acessa o percurso do Cau Hansen. Em seguida, escolhe uma questão e responde ao desafio. A conclusão de cada questão concede uma peça, que pode ser consultada na tela do quebra-cabeça. Após concluir as 15 questões, o estudante visualiza a imagem completa e pode abrir o texto sobre o local. A navegação permite retornar ao mapa para continuar a exploração. Esse fluxo descreve a proposta do protótipo e poderá ser refinado durante o desenvolvimento.
+
+\section{Entrega da 4ª semana — Requisitos e tecnologias}
+
+Esta seção apresenta os requisitos previstos para o protótipo e as tecnologias consideradas para seu desenvolvimento. A especificação acompanha a proposta de explorar locais de Joinville por meio de questões matemáticas e poderá ser ajustada durante a implementação.
+
+\subsection{Requisitos funcionais}
+
+Os requisitos funcionais delimitam as operações previstas para o jogo, considerando a navegação, as questões e o acompanhamento do percurso (Wazlawick, 2015; Ledur, 2017).
+
+\begin{itemize}
+    \item \textbf{RF01 --- Selecionar trimestre:} apresentar os três trimestres associados aos temas esporte, cultura e ambiente.
+    \item \textbf{RF02 --- Explorar caminhos:} apresentar cinco caminhos no mapa do primeiro trimestre e permitir o acesso ao percurso disponível do Centreventos Cau Hansen.
+    \item \textbf{RF03 --- Selecionar e responder questões:} apresentar as 15 questões do percurso e permitir que o estudante selecione uma questão e uma alternativa de resposta.
+    \item \textbf{RF04 --- Conceder peças:} associar a conclusão de cada questão à conquista de uma peça do quebra-cabeça.
+    \item \textbf{RF05 --- Acompanhar o progresso:} apresentar as peças conquistadas e sua quantidade em relação ao total de 15.
+    \item \textbf{RF06 --- Exibir a imagem completa:} apresentar a imagem do Centreventos quando todas as peças forem conquistadas.
+    \item \textbf{RF07 --- Consultar a história:} disponibilizar, após a conclusão do quebra-cabeça, informações sobre o local.
+    \item \textbf{RF08 --- Retornar ao mapa:} permitir o retorno ao mapa durante a navegação pelo percurso.
+\end{itemize}
+
+\subsection{Requisitos não funcionais}
+
+Os requisitos não funcionais estabelecem condições de qualidade e restrições que devem ser consideradas no desenvolvimento do sistema. Conforme a abordagem de análise e projeto de sistemas discutida por Wazlawick (2015, p. 57--61), esses requisitos complementam a descrição das funcionalidades ao especificar características esperadas do sistema. Para o protótipo, foram definidos os seguintes requisitos:
+
+\begin{itemize}
+    \item \textbf{RNF01 — Compatibilidade com navegadores:} o jogo deverá ser preparado para execução em navegador compatível, sem exigir que o usuário instale Python ou Pygame no computador utilizado para jogar.
+
+    \item \textbf{RNF02 — Usabilidade:} a interface deverá apresentar menus, botões e instruções de forma clara, facilitando a navegação entre trimestres, caminhos, questões e quebra-cabeça.
+
+    \item \textbf{RNF03 — Desempenho:} o jogo deverá apresentar tempo de resposta adequado às interações, permitindo selecionar opções, confirmar respostas e visualizar os retornos sem atrasos que prejudiquem a utilização.
+
+    \item \textbf{RNF04 — Legibilidade:} os textos, enunciados e alternativas deverão ser apresentados de maneira legível, com organização visual adequada ao público-alvo.
+
+    \item \textbf{RNF05 — Compatibilidade de execução:} o protótipo deverá ser testado em navegadores e computadores disponíveis para a apresentação, considerando as limitações de desempenho dos equipamentos utilizados.
+
+    \item \textbf{RNF06 — Manutenibilidade:} o código deverá ser organizado em partes com responsabilidades definidas, facilitando a correção de erros e a inclusão de novas questões e funcionalidades durante o desenvolvimento.
+\end{itemize}
+
+Como o jogo será disponibilizado por meio de um navegador, a compatibilidade dependerá da adaptação do código e dos testes realizados após a publicação. Da mesma forma, os requisitos de desempenho e usabilidade serão considerados critérios para verificar o funcionamento do protótipo, não resultados já comprovados.
+
+\subsection{Proposta preliminar de tecnologias}
+
+A escolha das tecnologias considera a experiência inicial da equipe com programação, as funcionalidades previstas e a intenção de disponibilizar o jogo por meio de um link, facilitando seu acesso durante a apresentação da disciplina. A proposta inicial utiliza Python como linguagem de programação e Pygame como biblioteca para a construção da interface e da lógica do jogo.
+
+\begin{itemize}
+    \item \textbf{Python:} será a linguagem utilizada para implementar as regras do jogo, a navegação entre as telas, a apresentação das questões, a verificação das respostas e o controle do progresso. Sua utilização permitirá organizar a lógica das atividades em código e facilitar futuras alterações no protótipo.
+
+    \item \textbf{Pygame:} será utilizado para construir a interface gráfica e controlar os elementos interativos do jogo, incluindo janelas, textos, botões, imagens e eventos de entrada. A biblioteca permitirá desenvolver uma aplicação bidimensional adequada à proposta de atividades matemáticas interativas.
+
+    \item \textbf{Pygbag:} será considerado para adaptar o projeto desenvolvido com Python e Pygame para execução no navegador por meio de tecnologias baseadas em WebAssembly. Essa ferramenta será importante para viabilizar a disponibilização do jogo por um link, embora possa exigir adaptações no código e testes de compatibilidade.
+
+    \item \textbf{Visual Studio Code:} será utilizado como ambiente de desenvolvimento para editar os arquivos Python, organizar os componentes do projeto e executar o código durante a implementação e a depuração.
+
+    \item \textbf{Canva:} será utilizado como ferramenta de apoio à elaboração dos esboços de interface e dos elementos visuais. A ferramenta poderá auxiliar na elaboração e revisão de elementos visuais das telas.
+
+    \item \textbf{ChatGPT:} será utilizado como ferramenta de apoio ao desenvolvimento, auxiliando na compreensão de conceitos de programação, na elaboração e revisão de trechos de código e na identificação de possíveis erros. As sugestões geradas serão analisadas e testadas pela equipe antes de serem incorporadas ao projeto.
+
+    \item \textbf{GitHub Pages:} será considerado para hospedar os arquivos estáticos gerados para a versão web, permitindo compartilhar um endereço de acesso ao jogo. A publicação dependerá da preparação correta dos arquivos e da verificação de seu funcionamento no navegador.
+\end{itemize}
+
+A implementação será realizada inicialmente no ambiente local, utilizando Python e Pygame. Após a construção das funcionalidades principais, será avaliada a adaptação com o Pygbag e a publicação da versão web. Essa sequência permitirá identificar eventuais limitações técnicas antes da apresentação do trabalho.
+
+A proposta inicial não prevê a utilização obrigatória de inteligência artificial para gerar questões matemáticas durante a execução do jogo. As atividades poderão ser cadastradas previamente no código, permitindo que a equipe concentre seus esforços na implementação da navegação, da interação com as questões e do acompanhamento do progresso.
+
+
+\section{Referências Bibliográficas}
+
+
+\begingroup
+\setlength{\parindent}{0pt}
+\everypar{\hangindent=0.5cm\hangafter=1}
+
+
+JOINVILLE (SC). Secretaria de Educação. Currículo da Rede Municipal de Ensino de Joinville: área de Matemática. Joinville: Secretaria de Educação, 2022. Disponível em: https://www.joinville.sc.gov.br/wp-content/uploads/2022/11/5-Area-Matematica-Curriculo-da-Rede-Municipal-de-Ensino-de-Joinville.pdf. Acesso em: 4 out. 2026.
+
+MATIFIC. \textbf{Matific Play}. [S. l.]: Matific,
+[s. d.]. Disponível em:
+\url{https://www.matific.com/bra/pt-br/home/matific-play/}.
+Acesso em: 7 out. 2026.
+
+PRODIGY EDUCATION. \textbf{Prodigy for educators:
+the free, standards-aligned math game}. [S. l.]:
+Prodigy Education, [s. d.]. Disponível em:
+\url{https://www.prodigygame.com/main-en/teachers}.
+Acesso em: 7 out. 2026.
+
+MATIFIC. \textbf{Matific Play}. [S. l.]: Matific,
+[s. d.]. Disponível em:
+\url{https://www.matific.com/bra/pt-br/home/matific-play/}.
+Acesso em: 7 out. 2026.
+
+PRODIGY EDUCATION. \textbf{Prodigy for educators:
+the free, standards-aligned math game}. [S. l.]:
+Prodigy Education, [s. d.]. Disponível em:
+\url{https://www.prodigygame.com/main-en/teachers}.
+Acesso em: 7 out. 2026.
+
+
+DENNIS, Alan; WIXOM, Barbara H.; ROTH, Roberta M. \textit{Análise e projeto de sistemas}. 5. ed. Rio de Janeiro: LTC, 2014.
+
+LEDUR, Cleverson Lopes. \textit{Análise e projeto de sistemas}. Porto Alegre: SAGAH, 2017.
+
+WAZLAWICK, Raul Sidinei. \textit{Análise e design orientados a objetos para sistemas de informação: modelagem com UML, OCL e IFML}. 3. ed. Rio de Janeiro: Elsevier, 2015.
+
+PYGAME. \textit{Pygame documentation}. Disponível em: \url{https://www.pygame.org/docs/}. Acesso em: 21 out. 2026.
+
+PYGBAG. \textit{Pygbag: Python packaging for the web}. Disponível em: \url{https://pygame-web.github.io/}. Acesso em: 21 out. 2026.
+
+PYTHON SOFTWARE FOUNDATION. \textit{Python documentation}. Disponível em: \url{https://docs.python.org/3/}. Acesso em: 21 out. 2026.
+
+OPENAI. \textit{ChatGPT}. Disponível em: \url{https://chatgpt.com/}. Acesso em: 21 out. 2026.
+
+
+\endgroup
+\end{document}
